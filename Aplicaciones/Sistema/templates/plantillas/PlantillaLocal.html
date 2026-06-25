@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Panel Personal Local</title>
+    <link rel="stylesheet" href="{% static 'plantilla/breeze/template/assets/vendors/mdi/css/materialdesignicons.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'plantilla/breeze/template/assets/vendors/css/vendor.bundle.base.css' %}" />
+    <link rel="stylesheet" href="{% static 'plantilla/breeze/template/assets/vendors/font-awesome/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'plantilla/breeze/template/assets/css/style.css' %}" />
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <div class="container-scroller">
+      <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <div class="text-center sidebar-brand-wrapper d-flex align-items-center">
+          <span class="text-white font-weight-bold pl-4">PANEL LOCAL</span>
+        </div>
+        <ul class="nav">
+          <li class="nav-item nav-profile">
+            <a href="#" class="nav-link">
+              <div class="nav-profile-text d-flex flex-column pr-3">
+                <span class="font-weight-medium mb-2">{{ request.user.username }}</span>
+                <span class="badge badge-info text-white">{{ request.user.personal_profile.subtipo_personal }}</span>
+              </div>
+            </a>
+          </li>
+          
+          {% if request.user.personal_profile.subtipo_personal == 'BODEGUERO' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'panel_local' %}">
+                <i class="mdi mdi-boxes menu-icon"></i>
+                <span class="menu-title">Preparar Órdenes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="mdi mdi-arrow-down-bold-circle menu-icon"></i>
+                <span class="menu-title">Recibir Devoluciones</span>
+              </a>
+            </li>
+
+          {% elif request.user.personal_profile.subtipo_personal == 'CHOFER' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'panel_local' %}">
+                <i class="mdi mdi-truck menu-icon"></i>
+                <span class="menu-title">Mis Rutas de Entrega</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="mdi mdi-history menu-icon"></i>
+                <span class="menu-title">Historial de Viajes</span>
+              </a>
+            </li>
+          {% endif %}
+
+          <li class="nav-item mt-4">
+            <a class="nav-link" href="{% url 'logout' %}">
+              <i class="mdi mdi-file-document-box menu-icon text-danger"></i>
+              <span class="menu-title text-danger">Cerrar Sesión</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="container-fluid page-body-wrapper">
+        <nav class="navbar col-lg-12 col-12 p-lg-0 fixed-top d-flex flex-row">
+          <div class="navbar-menu-wrapper d-flex align-items-stretch justify-content-between">
+            <button class="navbar-toggler navbar-toggler align-self-center mr-2" type="button" data-toggle="minimize">
+              <i class="mdi mdi-menu"></i>
+            </button>
+            <div class="align-self-center">
+              <h4 class="mb-0 text-dark">Área de Operaciones de la Empresa</h4>
+            </div>
+            <div></div>
+          </div>
+        </nav>
+        
+        <div class="main-panel">
+          <div class="content-wrapper">
+            {% block content %}{% endblock %}
+          </div>
+        </div>
+      </div>
+    </div> 
+
+    <script src="{% static 'plantilla/breeze/template/assets/vendors/js/vendor.bundle.base.js' %}"></script>
+    <script src="{% static 'plantilla/breeze/template/assets/js/off-canvas.js' %}"></script>
+    <script src="{% static 'plantilla/breeze/template/assets/js/hoverable-collapse.js' %}"></script>
+    <script src="{% static 'plantilla/breeze/template/assets/js/misc.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>

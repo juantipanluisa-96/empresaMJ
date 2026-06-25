@@ -1,0 +1,112 @@
+{% extends "plantillas/plantillaAdmin.html" %}
+
+{% block content %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary rounded p-4 mb-4">
+        <div class="card-title text-center">
+            <h3 class="mb-0 text-white"><b>REGISTRAR NUEVO PRODUCTO</b></h3>
+        </div>
+    </div>
+
+    <div class="bg-secondary rounded p-4">
+        <form action="{% url 'guardar_producto' %}" method="post" enctype="multipart/form-data" id="productoForm">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <label for="id_nombre_PRO" class="form-label text-white">Nombre del Producto:</label>
+                    <input type="text" name="nombre_PRO" id="id_nombre_PRO" class="form-control bg-dark text-white border-secondary" placeholder="Ej. Parlante Activo" required>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <label for="id_tipo_producto_PRO" class="form-label text-white">Tipo de Categoría:</label>
+                    <select name="tipo_producto_PRO" id="id_tipo_producto_PRO" class="form-select bg-dark text-white border-secondary" required>
+                        <option value="" disabled selected>Seleccione una categoría...</option>
+                        {% for tipo in tipos_productos %}
+                            <option value="{{ tipo.id_tipo_TPR }}">{{ tipo.nombre_tipo_TPR }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <label for="id_descripcion_PRO" class="form-label text-white">Descripción del Producto:</label>
+                    <textarea name="descripcion_PRO" id="id_descripcion_PRO" class="form-control bg-dark text-white border-secondary" rows="3" placeholder="Escribe los detalles o especificaciones del producto..."></textarea>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <label class="form-label text-white">Imagen del Producto (Arrastra un archivo aquí):</label>
+                    <div class="dropzone-area p-4 bg-dark border border-dashed border-primary rounded text-center" style="cursor: pointer; min-height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <div id="dropzone-preview-content">
+                            <span class="text-white">Haz clic o arrastra una imagen aquí</span>
+                        </div>
+                    </div>                      
+                    <input type="file" name="imagen_PRO" id="id_imagen_PRO" class="d-none" accept="image/*">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <label for="id_precio_alquiler_PRO" class="form-label text-white">Precio de Alquiler ($):</label>
+                    <input type="number" step="0.01" name="precio_alquiler_PRO" id="id_precio_alquiler_PRO" class="form-control bg-dark text-white border-secondary" placeholder="0.00" required>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <label for="id_stock_total_PRO" class="form-label text-white">Stock Total:</label>
+                    <input type="number" name="stock_total_PRO" id="id_stock_total_PRO" class="form-control bg-dark text-white border-secondary" placeholder="0" required>
+                </div>
+            </div>
+
+            <input type="hidden" name="disponible_PRO" value="True">
+
+            <div class="d-flex justify-content-center border-top pt-4">
+                <button type="submit" class="btn btn-warning px-5 me-3">
+                    <b><i class="fa fa-save"></i> REGISTRAR PRODUCTO</b>
+                </button>
+                <a href="{% url 'listado_productos' %}" class="btn btn-outline-light">CANCELAR</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"></script>
+<script>
+    Dropzone.autoDiscover = false; 
+    const dropzoneArea = document.querySelector('.dropzone-area');
+    const fileInput = document.getElementById('id_imagen_PRO');
+    const previewContent = document.getElementById('dropzone-preview-content');
+
+    const myDropzone = new Dropzone(dropzoneArea, {
+        url: "#", 
+        maxFiles: 1, 
+        acceptedFiles: 'image/*',
+        autoProcessQueue: false, 
+        clickable: dropzoneArea,
+        previewTemplate: '<div style="display:none"></div>', 
+        init: function() {
+            this.on("addedfile", function(file) {
+                if (this.files.length > 1) { this.removeFile(this.files[0]); }
+                
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(file);
+                fileInput.files = dataTransfer.files;
+
+                previewContent.innerHTML = `
+                    <div class="py-2">
+                        <p class="text-success mb-2"><b>Imagen cargada con éxito</b></p>
+                        <img src="${URL.createObjectURL(file)}" style="max-width: 100px; border-radius: 8px; border: 2px solid #ffc107;">
+                    </div>`;
+            });
+        }
+    });
+
+    document.getElementById('productoForm').addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<b><i class="fa fa-spinner fa-spin"></i> GUARDANDO...</b>';
+        btn.classList.add('disabled');
+    });
+</script>
+{% endblock content %}

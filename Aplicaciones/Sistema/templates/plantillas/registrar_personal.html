@@ -1,0 +1,127 @@
+{% extends 'plantillas/plantillaAdmin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-8 grid-margin stretch-card mx-auto">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">{{ titulo }}</h4>
+        <p class="card-description"> Complete la información del encargado del sistema. </p>
+        
+        <form class="forms-sample mt-4" method="POST">
+          {% csrf_token %}
+          
+          {% if form.errors %}
+            <div class="alert alert-danger py-2" role="alert">
+              <i class="mdi mdi-alert-circle mr-2"></i> Por favor corrija los errores detallados a continuación.
+            </div>
+          {% endif %}
+
+          <h5 class="text-primary font-weight-medium mb-3">1. Identificación del Encargado</h5>
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="{{ form.first_name.id_for_label }}">Nombres</label>
+              {{ form.first_name }}
+              <small class="text-danger">{{ form.first_name.errors.0 }}</small>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="{{ form.last_name.id_for_label }}">Apellidos</label>
+              {{ form.last_name }}
+              <small class="text-danger">{{ form.last_name.errors.0 }}</small>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="{{ form.cedula.id_for_label }}">Número de Cédula</label>
+              {{ form.cedula }}
+              <small class="text-danger">{{ form.cedula.errors.0 }}</small>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="{{ form.telefono.id_for_label }}">Teléfono / Celular</label>
+              {{ form.telefono }}
+              <small class="text-danger">{{ form.telefono.errors.0 }}</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Correo Electrónico</label>
+            {{ form.email }}
+            <small class="text-danger">{{ form.email.errors.0 }}</small>
+          </div>
+
+          <hr class="my-4">
+
+          <h5 class="text-primary font-weight-medium mb-3">2. Credenciales y Acceso</h5>
+          <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Nombre de Usuario (Username)</label>
+            {{ form.username }}
+            <small class="text-danger">{{ form.username.errors.0 }}</small>
+          </div>
+
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="{{ form.password.id_for_label }}">Contraseña</label>
+              {{ form.password }}
+              <small class="text-danger">{{ form.password.errors.0 }}</small>
+              {% if usuario_editado %}
+                <span class="text-muted d-block mt-1" style="font-size: 0.75rem;">{{ form.password.help_text }}</span>
+              {% endif %}
+            </div>
+            <div class="form-group col-md-6">
+              <label for="{{ form.password_confirm.id_for_label }}">Confirmar Contraseña</label>
+              {{ form.password_confirm }}
+              <small class="text-danger">{{ form.password_confirm.errors.0 }}</small>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <h5 class="text-primary font-weight-medium mb-3">3. Asignación de Cargo</h5>
+          <div class="form-group">
+            <label for="{{ form.subtipo_personal.id_for_label }}">Puesto de Trabajo</label>
+            {{ form.subtipo_personal }}
+            <small class="text-danger">{{ form.subtipo_personal.errors.0 }}</small>
+          </div>
+
+          {% if usuario_editado %}
+            <div class="alert alert-secondary py-3 mt-4" role="alert">
+              <div class="row text-muted" style="font-size: 0.8rem;">
+                <div class="col-sm-6">
+                  <strong>Fecha de Registro:</strong> {{ usuario_editado.date_joined|date:"d/m/Y H:i" }}
+                </div>
+                <div class="col-sm-6">
+                  <strong>Último acceso registrado:</strong> {{ usuario_editado.last_login|date:"d/m/Y H:i"|default:"Ninguno" }}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary mr-2 btn-icon-text">
+              <i class="mdi mdi-content-save btn-icon-prepend"></i> Guardar Cambios
+            </button>
+            <a href="{% url 'listado_personal' %}" class="btn btn-light">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const textInputs = document.querySelectorAll('form input[type="text"], form input[type="email"], form input[type="password"]');
+    textInputs.forEach(input => {
+      input.classList.add('form-control');
+    });
+    const selectInputs = document.querySelectorAll('form select');
+    selectInputs.forEach(select => {
+      select.classList.add('form-control');
+    });
+  });
+</script>
+{% endblock %}

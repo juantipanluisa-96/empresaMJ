@@ -1,0 +1,43 @@
+{% extends "plantillas/plantillaAdmin.html" %}
+
+{% block content %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary rounded p-4 mb-4 text-center">
+        <h3 class="mb-0 text-white"><b>EDITAR IMAGEN ADICIONAL</b></h3>
+        <p class="text-warning small mb-0">Producto: {{ imagen.producto_IMG.nombre_PRO }}</p>
+    </div>
+
+    <div class="bg-secondary rounded p-4">
+        <form action="{% url 'proceso_actualizar_imagen_producto' %}" method="post" enctype="multipart/form-data" id="editarImagenForm">
+            {% csrf_token %}
+            <input type="hidden" name="id" value="{{ imagen.id_imagen_IMG }}">
+
+            <div class="mb-4 text-center">
+                <label class="form-label text-white d-block">Imagen Actual:</label>
+                <img src="{{ imagen.imagen_adicional_IMG.url }}" alt="Foto actual" style="max-height: 200px;" class="rounded border border-secondary p-1 bg-dark">
+            </div>
+
+            <div class="mb-4">
+                <label for="id_imagen_adicional_IMG" class="form-label text-white">Seleccione la Nueva Imagen:</label>
+                <input type="file" name="imagen_adicional_IMG" id="id_imagen_adicional_IMG" 
+                       class="form-control bg-dark text-white border-secondary" accept="image/*" required>
+            </div>
+
+            <div class="d-flex justify-content-center border-top pt-4">
+                <button type="submit" class="btn btn-warning px-5 me-3">
+                    <b><i class="fa fa-save"></i> ACTUALIZAR</b>
+                </button>
+                <a href="{% url 'listado_imagenes_producto' imagen.producto_IMG.id_producto_PRO %}" class="btn btn-outline-light">CANCELAR</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('editarImagenForm').addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<b><i class="fa fa-spinner fa-spin"></i> ACTUALIZANDO...</b>';
+        btn.classList.add('disabled');
+    });
+</script>
+{% endblock content %}

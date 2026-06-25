@@ -1,0 +1,69 @@
+{% extends "plantillas/plantillaAdmin.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h3 class="mb-0 text-white"><b>GESTIÓN DE PERSONAL LOCAL</b></h3>
+            <a href="{% url 'registrar_personal' %}" class="btn btn-warning">
+                <i class="fa fa-user-plus me-2"></i><b>REGISTRAR NUEVO PERSONAL</b>
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0" style="background-color: #191c24;">
+                <thead>
+                    <tr class="text-white">
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Encargado</th>
+                        <th scope="col">Cédula</th>
+                        <th scope="col">Contacto</th>
+                        <th scope="col">Puesto / Cargo</th>
+                        <th scope="col">Último Acceso</th>
+                        <th scope="col" style="width: 120px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="text-white">
+                    {% for p in personal %}
+                    <tr>
+                        <td><strong>{{ p.username }}</strong></td>
+                        <td>{{ p.first_name }} {{ p.last_name }}</td>
+                        <td>{{ p.cedula|default:"-" }}</td>
+                        <td>
+                            <span class="d-block"><i class="fa fa-phone text-muted me-2"></i>{{ p.telefono|default:"-" }}</span>
+                            <small class="text-muted"><i class="fa fa-envelope text-muted me-2"></i>{{ p.email }}</small>
+                        </td>
+                        <td>
+                            {% if p.personal_profile.subtipo_personal == 'BODEGUERO' %}
+                                <span class="badge bg-warning text-dark">Bodeguero / Despachador</span>
+                            {% elif p.personal_profile.subtipo_personal == 'CHOFER' %}
+                                <span class="badge bg-info text-dark">Chofer / Transportista</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark">Sin Asignar</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if p.last_login %}
+                                <small>{{ p.last_login|date:"d/m/Y H:i" }}</small>
+                            {% else %}
+                                <span class="text-muted"><small>Nunca ha ingresado</small></span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-info" href="{% url 'editar_personal' p.pk %}" title="Editar">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">No hay personal registrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock content %}

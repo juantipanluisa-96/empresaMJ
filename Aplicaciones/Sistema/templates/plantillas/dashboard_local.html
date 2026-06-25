@@ -1,0 +1,53 @@
+{% extends "plantillas/plantillaLocal.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 grid-margin">
+        <div class="card">
+            <div class="card-body">
+                
+                {% if request.user.personal_profile.subtipo_personal == 'BODEGUERO' %}
+                    <h4 class="card-title text-warning">Control de Bodega: Órdenes por Despachar / Recibir</h4>
+                    <p class="card-description">Lista de artículos que debes preparar para los eventos de hoy.</p>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Evento</th>
+                                    <th>Estado</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#001</td>
+                                    <td>Fiesta de XV años - Salón Norte</td>
+                                    <td><label class="badge badge-warning">Pendiente</label></td>
+                                    <td><button class="btn btn-primary btn-sm">Ver Productos a Cargar</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% elif request.user.personal_profile.subtipo_personal == 'CHOFER' %}
+                    <h4 class="card-title text-info">Hojas de Ruta y Logística de Transporte</h4>
+                    <p class="card-description">Eventos asignados a tu vehículo.</p>
+                    
+                    <div class="card bg-light text-dark p-3 mb-3">
+                        <h5>Ruta #102 - Entrega de Mobiliario</h5>
+                        <p><strong>Destino:</strong> Quinta Las Flores</p>
+                        <div class="template-demo mt-2">
+                            <button type="button" class="btn btn-outline-secondary btn-fw">1. Salida de Bodega</button>
+                            <button type="button" class="btn btn-outline-success btn-fw">2. Entregado en Evento</button>
+                            <button type="button" class="btn btn-outline-warning btn-fw">3. Retirado del Evento</button>
+                            <button type="button" class="btn btn-outline-danger btn-fw">4. Retornado (Check de Daños)</button>
+                        </div>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

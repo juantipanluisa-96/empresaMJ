@@ -1,0 +1,40 @@
+{% extends "plantillas/plantillaAdmin.html" %}
+
+{% block content %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary rounded p-4 mb-4 text-center">
+        <h3 class="mb-0 text-white"><b>AÑADIR IMAGEN A LA GALERÍA</b></h3>
+        <p class="text-warning small mb-0">Producto: {{ producto.nombre_PRO }}</p>
+    </div>
+
+    <div class="bg-secondary rounded p-4">
+        <form action="{% url 'guardar_imagen_producto' %}" method="post" enctype="multipart/form-data" id="imagenProductoForm">
+            {% csrf_token %}
+            
+            <input type="hidden" name="producto_IMG" value="{{ producto.id_producto_PRO }}">
+            
+            <div class="mb-4">
+                <label for="id_imagen_adicional_IMG" class="form-label text-white">Seleccionar Imagen:</label>
+                <input type="file" name="imagen_adicional_IMG" id="id_imagen_adicional_IMG" 
+                       class="form-control bg-dark text-white border-secondary" 
+                       accept="image/*" required>
+            </div>
+
+            <div class="d-flex justify-content-center border-top pt-4">
+                <button type="submit" class="btn btn-warning px-5 me-3">
+                    <b><i class="fa fa-save"></i> REGISTRAR</b>
+                </button>
+                <a href="{% url 'listado_imagenes_producto' producto.id_producto_PRO %}" class="btn btn-outline-light">CANCELAR</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('imagenProductoForm').addEventListener('submit', function() {
+        const btn = this.querySelector('button[type="submit"]');
+        btn.innerHTML = '<b><i class="fa fa-spinner fa-spin"></i> PROCESANDO...</b>';
+        btn.classList.add('disabled');
+    });
+</script>
+{% endblock content %}

@@ -1,0 +1,71 @@
+{% extends "plantillas/plantilla.html" %}
+{% block content %}
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+            <h1 class="display-5 text-uppercase mb-4">Bienvenido</h1>
+            <p class="text-uppercase text-primary">Ingresa a tu cuenta de Eventos</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="bg-verde bg-light-radial p-5 shadow">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="text-white mb-2">Usuario</label>
+                                <input type="text" name="username" class="form-control border-0 py-3" placeholder="Tu usuario" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="text-white mb-2">Contraseña</label>
+                                <input type="password" name="password" class="form-control border-0 py-3" placeholder="Tu contraseña" required>
+                            </div>
+                            
+                            <div class="col-12 text-end">
+                                <a href="#" class="text-primary text-decoration-none small">¿Olvidaste tu contraseña?</a>
+                            </div>
+
+                            <div class="col-12">
+                                <button class="btn btn-primary w-100 py-3 text-uppercase fw-bold" type="submit">Entrar ahora</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="row g-3 mt-4">
+                        <div class="col-12 text-center">
+                            <p class="text-white-50 small text-uppercase">O ingresa con</p>
+                            <hr class="bg-primary">
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-4">
+                            <a href="#" class="btn btn-outline-light w-100 py-2">
+                                <i class="fab fa-google text-danger"></i>
+                            </a>
+                        </div>
+                        <div class="col-4">
+                            <a href="#" class="btn btn-outline-light w-100 py-2">
+                                <i class="fab fa-facebook-f text-info"></i>
+                            </a>
+                        </div>
+                        <div class="col-4">
+                            <a href="#" class="btn btn-outline-light w-100 py-2">
+                                <i class="fab fa-instagram text-warning"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mt-4">
+                        <div class="col-12 text-center">
+                            <p class="text-white mb-0">¿No tienes una cuenta?</p>
+                            <a href="{% url 'registro' %}" class="btn btn-link text-primary fw-bold text-decoration-none p-0">Regístrate gratis aquí</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

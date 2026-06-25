@@ -1,0 +1,70 @@
+{% extends "plantillas/plantillaAdmin.html" %}
+
+{% block content %}
+<div class="container-fluid pt-4 px-4">
+    <div class="bg-secondary rounded p-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h3 class="mb-0 text-white"><b>GALERÍA DE: {{ producto.nombre_PRO|upper }}</b></h3>
+            <a href="{% url 'nuevo_imagen_producto' producto.id_producto_PRO %}" class="btn btn-warning">
+                <i class="fa fa-plus me-2"></i><b>NUEVA IMAGEN</b>
+            </a>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="table-responsive">
+            <table class="table text-start align-middle table-bordered table-hover mb-0" style="background-color: #191c24;">
+                <thead>
+                    <tr class="text-white">
+                        <th scope="col">ID (UUID)</th>
+                        <th scope="col" style="width: 150px;">Miniatura</th>
+                        <th scope="col">Ruta del Archivo</th>
+                        <th scope="col" style="width: 150px;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody class="text-white">
+                    {% for img in imagenes %}
+                    <tr>
+                        <td class="small text-muted">{{ img.id_imagen_IMG }}</td>
+                        <td>
+                            <img src="{{ img.imagen_adicional_IMG.url }}" style="width: 80px; height: 60px; object-fit: cover;" class="rounded border border-secondary">
+                        </td>
+                        <td class="small text-white-50">{{ img.imagen_adicional_IMG.name }}</td>
+                        <td>
+                            <a class="btn btn-sm btn-info me-2" href="{% url 'editar_imagen_producto' img.id_imagen_IMG %}">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <button class="btn btn-sm btn-primary" onclick="confirmarBorrado('{% url 'eliminar_imagen_producto' img.id_imagen_IMG %}')">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">No hay imágenes adicionales registradas para este producto.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="pt-3 border-top mt-3 text-end">
+            <a href="{% url 'listado_productos' %}" class="btn btn-sm btn-outline-light">Regresar a Productos</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmarBorrado(urlDestino) {
+        if (confirm("¿Estás seguro de eliminar esta imagen de la galería?")) {
+            window.location.href = urlDestino;
+        }
+    }
+</script>
+{% endblock content %}

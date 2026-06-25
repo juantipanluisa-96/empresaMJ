@@ -1,0 +1,114 @@
+{% extends 'plantillas/plantilla.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5 text-dark">
+    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+        <h2 class="display-5 text-uppercase fw-bold mb-4">Tu <span class="text-primary">Carrito</span> de Alquiler</h2>
+        <p class="text-muted">Revisa los equipos seleccionados para tu evento antes de procesar la reserva.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} text-center shadow-sm" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row g-5">
+        {% if carrito %}
+            <div class="col-lg-8">
+                <div class="table-responsive bg-light p-4 rounded-3 shadow-sm border">
+                    <table class="table table-borderless align-middle mb-0">
+                        <thead class="border-bottom border-primary text-uppercase">
+                            <tr class="small fw-bold text-muted">
+                                <th>Producto</th>
+                                <th class="text-center">Precio / Unidad</th>
+                                <th class="text-center" style="width: 160px;">Cantidad</th>
+                                <th class="text-end">Subtotal</th>
+                                <th class="text-center">Quitar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for id, item in carrito.items %}
+                            <tr class="border-bottom">
+                                <td class="py-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        {% if item.imagen_url %}
+                                            <img src="{{ item.imagen_url }}" class="rounded shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
+                                        {% endif %}
+                                        <span class="fw-bold fs-6 text-dark">{{ item.nombre }}</span>
+                                    </div>
+                                </td>
+                                <td class="text-center fw-bold text-secondary">${{ item.precio }}</td>
+                                <td class="text-center">
+                                    <div class="input-group input-group-sm justify-content-center align-items-center">
+                                        <a href="{% url 'disminuir_cantidad_carrito' id %}" class="btn btn-outline-primary btn-sm rounded-start px-2 py-1">
+                                            <i class="bi bi-dash-lg"></i>
+                                        </a>
+                                        
+                                        <span class="form-control text-center bg-white border-primary fw-bold text-dark px-3 py-1" style="max-width: 50px; font-size: 0.95rem;">
+                                            {{ item.cantidad }}
+                                        </span>
+                                        
+                                        <a href="{% url 'aumentar_cantidad_carrito' id %}" class="btn btn-outline-primary btn-sm rounded-end px-2 py-1">
+                                            <i class="bi bi-plus-lg"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                                <td class="text-end fw-bold text-primary fs-6">
+                                    ${% widthratio item.precio 1 item.cantidad %}
+                                </td>
+                                <td class="text-center">
+                                    <a href="{% url 'eliminar_del_carrito' id %}" class="btn btn-sm btn-outline-danger border-0 rounded-circle" title="Eliminar del carrito">
+                                        <i class="bi bi-trash-fill fs-5"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3">
+                    <a href="{% url 'H1' %}" class="btn btn-link text-decoration-none p-0 fw-bold"><i class="bi bi-arrow-left"></i> Seguir agregando más mobiliario...</a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-3 p-4 bg-dark text-white">
+                    <h4 class="text-uppercase border-bottom border-secondary pb-3 mb-4" style="color: #ffc107;">Cotización Estimada</h4>
+                    
+                    <div class="d-flex justify-content-between mb-3 opacity-75">
+                        <span>Total Artículos:</span>
+                        <span class="fw-bold">{{ cantidad_carrito_global }} unidades</span>
+                    </div>
+                    
+                    <hr class="border-secondary my-3">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fs-5 fw-bold">Total a Pagar:</span>
+                        <span class="fs-3 fw-bold text-success">${{ total_carrito }}</span>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'completar_reserva' %}" class="btn btn-warning py-3 text-uppercase fw-bold text-dark border-0">
+                            <i class="bi bi-shield-check me-2"></i> Continuar Reserva
+                        </a>
+                        <a href="{% url 'H1' %}" class="btn btn-outline-light py-2 text-uppercase small opacity-75">
+                            Volver al Catálogo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center py-5 bg-light rounded-3 border">
+                <i class="bi bi-cart-x text-muted display-1 mb-3 opacity-50"></i>
+                <h3 class="text-uppercase fw-bold">Tu carrito está vacío</h3>
+                <p class="text-muted">No has seleccionado carpas, mesas o sillas para tu evento todavía.</p>
+                <a href="{% url 'H1' %}" class="btn btn-primary px-5 py-3 mt-3 text-uppercase fw-bold">Explorar Catálogo</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

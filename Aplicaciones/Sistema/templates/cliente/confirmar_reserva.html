@@ -1,0 +1,123 @@
+{% extends 'plantillas/plantilla.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5 text-dark">
+    <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+        <h2 class="display-5 text-uppercase fw-bold mb-4">Finalizar <span class="text-primary">Reserva</span></h2>
+        <p class="text-muted">Revisa el resumen de los equipos, define el horario y adjunta tu comprobante.</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-6">
+            <div class="bg-light p-4 rounded-3 shadow-sm border">
+                <h4 class="text-uppercase fw-bold text-dark border-bottom pb-2 mb-3">Resumen de Equipos</h4>
+                <div class="table-responsive">
+                    <table class="table table-borderless align-middle mb-0 text-dark">
+                        <thead>
+                            <tr class="small fw-bold text-muted border-bottom">
+                                <th>Mobiliario</th>
+                                <th class="text-center">Cant.</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for id, item in carrito.items %}
+                            <tr class="border-bottom-0">
+                                <td class="py-2">
+                                    <span class="fw-bold text-dark">{{ item.nombre }}</span>
+                                </td>
+                                <td class="text-center fw-bold text-secondary">{{ item.cantidad }}</td>
+                                <td class="text-end fw-bold text-primary">${% widthratio item.precio 1 item.cantidad %}</td>
+                            </tr>
+                            {% endfor %}
+                            <tr class="border-top border-primary fw-bold fs-5">
+                                <td colspan="2" class="pt-3 text-dark">Total Estimado:</td>
+                                <td class="text-end text-success pt-3">${{ total_carrito }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-3 p-4 bg-dark text-white">
+                <h4 class="text-uppercase border-bottom border-secondary pb-3 mb-4" style="color: #ffc107;">
+                    <i class="bi bi-wallet2 me-2"></i> Registro de Operación
+                </h4>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-white">{{ form.fecha_evento_RES.label }}</label>
+                        {{ form.fecha_evento_RES }}
+                        {% if form.fecha_evento_RES.errors %}
+                            <div class="text-danger fw-bold small mt-2">
+                                {{ form.fecha_evento_RES.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-white">{{ form.hora_evento_RES.label }}</label>
+                        {{ form.hora_evento_RES }}
+                        {% if form.hora_evento_RES.errors %}
+                            <div class="text-danger fw-bold small mt-2">
+                                {{ form.hora_evento_RES.errors.0 }}
+                            </div>
+                        {% endif %}
+                        <small class="text-muted d-block mt-2">
+                            <i class="bi bi-info-circle-fill text-warning"></i> Requiere mínimo <b>4 horas de anticipación</b> para la carga y traslado del mobiliario.
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-white">{{ form.comprobante_pago.label }}</label>
+                        {{ form.comprobante_pago }}
+                        {% if form.comprobante_pago.errors %}
+                            <div class="text-danger fw-bold small mt-2">
+                                {{ form.comprobante_pago.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="alert alert-warning py-2 small border-0 bg-secondary text-white mb-4 opacity-75" role="alert">
+                        <i class="bi bi-shield-lock-fill me-2"></i> Una vez enviado, nuestro Super Administrador verificará los fondos para liberar la orden al equipo de bodega.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning py-3 text-uppercase fw-bold text-dark border-0">
+                            <i class="bi bi-check-circle-fill me-2"></i> Enviar y Solicitar Reserva
+                        </button>
+                        <a href="{% url 'ver_carrito' %}" class="btn btn-outline-light py-2 text-uppercase small opacity-50">
+                            Regresar al Carrito
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Bloqueo visual preventivo para que no escojan días del pasado
+    document.addEventListener("DOMContentLoaded", function() {
+        const fechaInput = document.querySelector('input[type="date"]');
+        if (fechaInput) {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            let mm = hoy.getMonth() + 1;
+            let dd = hoy.getDate();
+
+            if (mm < 10) mm = '0' + mm;
+            if (dd < 10) dd = '0' + dd;
+
+            fechaInput.setAttribute('min', `${yyyy}-${mm}-${dd}`);
+        }
+    });
+</script>
+{% endblock %}
